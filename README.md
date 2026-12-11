@@ -147,3 +147,14 @@ tools/          gen_soil_cases.py（样本生成器）· probe_sim.py（探针�
 data/           判据基线、样本、作物清单、探针组网
 tests/          95 个用例
 ```
+
+## 许可证
+
+本项目以 **GNU AGPL-3.0-or-later** 发布（见 [LICENSE](./LICENSE)），是少数带“网络条款”的严格 copyleft 协议：
+
+- 修改、分发必须同样以 AGPL-3.0 开源，并保留版权声明；
+- **把本项目的修改版部署成网络服务（SaaS）也视为分发**，必须向使用者提供完整源码；
+- 不提供任何担保。
+
+界面所有页面上都斜向平铺着 `AGRI-AGENT · AGPL-3.0 · © 2026 GrayOcean0133` 水印（HTTP 层统一注入，
+设置 `AGENT_WATERMARK=off` 可关闭）。如需闭源商用或去掉水印，请另行取得书面授权。

@@ -28,7 +28,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Optional, Type
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 from ..contracts import UIPlugin
 from ..kernel import Kernel
@@ -44,6 +44,47 @@ _STATIC = {
     "/app.js": ("app.js", "application/javascript; charset=utf-8"),
 }
 _MAX_BODY = 2_000_000
+
+# 所有页面统一盖一层水印（AGENT_WATERMARK=off 可关）：版权 + 许可证，随 HTML 一起下发
+_WM_LINES = ("AGRI-AGENT", "AGPL-3.0 · © 2026 GrayOcean0133")
+_WM_CACHE: Optional[bytes] = None
+
+
+def _watermark_overlay() -> bytes:
+    """斜向平铺的文字水印；纯 CSS/SVG，不挡鼠标，不改插件页面本身。"""
+    global _WM_CACHE
+    if _WM_CACHE is None:
+        tiles = "".join(
+            f"<text x='180' y='{78 + i * 26}' transform='rotate(-30 180 {78 + i * 26})'"
+            f" text-anchor='middle' font-family='ui-monospace,SFMono-Regular,monospace'"
+            f" font-size='{17 if i == 0 else 11}' font-weight='{700 if i == 0 else 400}'"
+            f" fill='rgb(150,255,205)'>{text}</text>"
+            for i, text in enumerate(_WM_LINES)
+        )
+        svg = (
+            "<svg xmlns='http://www.w3.org/2000/svg' width='360' height='200'>" + tiles + "</svg>"
+        )
+        _WM_CACHE = (
+            "<style>#agri-watermark{position:fixed;inset:0;z-index:2147483000;pointer-events:none;"
+            "opacity:.07;background-repeat:repeat;background-size:360px 200px}"
+            "@media print{#agri-watermark{opacity:.12}}</style>"
+            f"<div id='agri-watermark' aria-hidden='true' style=\"background-image:url(&quot;data:image/svg+xml;utf8,"
+            f"{quote(svg, safe='')}&quot;)\"></div>"
+        ).encode("utf-8")
+    return _WM_CACHE
+
+
+def _stamped(body: bytes, content_type: str) -> bytes:
+    """HTML 才盖水印，其他静态资源原样返回。"""
+    if not content_type.startswith("text/html") or os.environ.get("AGENT_WATERMARK", "").lower() == "off":
+        return body
+    try:
+        html = body.decode("utf-8")
+    except UnicodeDecodeError:
+        return body
+    overlay = _watermark_overlay().decode("utf-8")
+    cut = html.rfind("</body>")
+    return (html[:cut] + overlay + html[cut:] if cut >= 0 else html + overlay).encode("utf-8")
 
 
 def _make_handler(kernel: Kernel, max_steps: int) -> Type[BaseHTTPRequestHandler]:
@@ -77,7 +118,7 @@ def _make_handler(kernel: Kernel, max_steps: int) -> Type[BaseHTTPRequestHandler
 
         def _file(self, name: str, content_type: str) -> None:
             try:
-                data = (WEB_ROOT / name).read_bytes()
+                data = _stamped((WEB_ROOT / name).read_bytes(), content_type)
             except OSError:
                 self.send_error(404, "UI file missing")
                 return
@@ -100,7 +141,7 @@ def _make_handler(kernel: Kernel, max_steps: int) -> Type[BaseHTTPRequestHandler
             except Exception as exc:  # 插件页面出错不能把界面拖死
                 self._json({"error": f"{type(exc).__name__}: {exc}"}, 500)
                 return
-            self._bytes(payload, content_type)
+            self._bytes(_stamped(payload, content_type), content_type)
 
         def do_GET(self) -> None:
             parsed = urlparse(self.path)

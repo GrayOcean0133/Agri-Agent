@@ -255,3 +255,28 @@ def test_api_rejects_get_on_post_only_page(server):
     with pytest.raises(urllib.error.HTTPError) as error:
         urllib.request.urlopen(urllib.request.Request(f"{server}/api/probes", method="PUT"))
     assert error.value.code in {405, 501}
+
+
+def test_pages_carry_watermark(server):
+    """水印由 HTTP 层统一盖上，插件页面自己不用写一行。"""
+    with urllib.request.urlopen(f"{server}/probes") as resp:
+        html = resp.read().decode("utf-8")
+
+    assert "agri-watermark" in html
+    assert "AGPL-3.0" in html and "GrayOcean0133" in html
+    assert html.index("agri-watermark") < html.rindex("</body>")   # 盖在页面末尾、闭合之前
+
+
+def test_watermark_skips_non_html_and_can_be_turned_off(monkeypatch):
+    from agent.builtins.ui_http import _stamped
+
+    page = b"<html><body>hi</body></html>"
+    assert _stamped(b"body{}", "text/css; charset=utf-8") == b"body{}"
+
+    monkeypatch.setenv("AGENT_WATERMARK", "off")
+    assert _stamped(page, "text/html; charset=utf-8") == page
+
+    monkeypatch.delenv("AGENT_WATERMARK")
+    stamped = _stamped(page, "text/html; charset=utf-8").decode("utf-8")
+    assert "agri-watermark" in stamped
+    assert stamped.index("agri-watermark") < stamped.rindex("</body>")

@@ -4,6 +4,12 @@ version = "0.1.0"
 description = "插件化农业监护 Agent：探针组网、配对、心跳报警、定长日志、定时轮训与可视化"
 requires-python = ">=3.11"
 dependencies = ["openai>=1.40", "python-dotenv>=1.0"]
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "GrayOcean0133" }]
+classifiers = [
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Programming Language :: Python :: 3",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
