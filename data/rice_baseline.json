@@ -1,0 +1,287 @@
+{
+  "meta": {
+    "crop": "水稻 Oryza sativa",
+    "purpose": "农业监护 Agent 的判据基线与测试数据（土壤成分为主，附水培营养液）",
+    "version": "0.2",
+    "sources": {
+      "yoshida_1976": {
+        "citation": "Yoshida S., Forno D.A., Cock J.H., Gomez K.A. (1976) Laboratory Manual for Physiological Studies of Rice, 3rd ed., IRRI",
+        "verified": "线上核对通过（三份独立文献复述同一配方）",
+        "evidence": [
+          "1.43 mM NH4NO3 = 2.86 mM N（UCLouvain 学位论文、d-nb.de 学位论文一致）",
+          "0.32 mM NaH2PO4·2H2O、0.51 mM K2SO4（=1.02 mM K）、1.00 mM CaCl2·2H2O、1.65 mM MgSO4·7H2O（d-nb.de 学位论文）",
+          "微量元素 µM：9.1 MnCl2、0.52 (NH4)6Mo7O24、18.5 H3BO3、0.15 ZnSO4、0.16 CuSO4、36 Fe-EDTA（artefacts-discovery 全文 PDF）",
+          "注：部分文献用 1.63 mM MgSO4 或 0.07 µM 钼，属同配方变体，已按主流版本取 1.65 / 0.52"
+        ]
+      },
+      "soil_grading": {
+        "citation": "全国第二次土壤普查土壤养分分级标准（六级制，一级最高、六级最低）",
+        "verified": "线上逐级核对通过（两处独立转录与 antpedia 说明一致）",
+        "note": "若报告需引用，建议同时标注该标准与 NY/T 1121 系列检测方法",
+        "evidence": [
+          "有机质 g/kg：一级>40、二级30-40、三级20-30、四级10-20、五级6-10、六级<6",
+          "全氮 g/kg：一级>2、二级1.5-2、三级1-1.5、四级0.75-1、五级0.5-0.75、六级<0.5",
+          "有效磷 mg/kg：一级>40、二级20-40、三级10-20、四级5-10、五级3-5、六级<3",
+          "速效钾 mg/kg：一级>200、二级150-200、三级100-150、四级50-100、五级30-50、六级<30",
+          "缓效钾 mg/kg：一级>500、二级400-500、三级300-400（本次未纳入监测项）"
+        ]
+      },
+      "irri_knowledge_bank": {
+        "url": "http://www.knowledgebank.irri.org/step-by-step-production/growth/soil-fertility",
+        "verified": "可访问",
+        "note": "SSNM 施肥方法页，不含具体阈值，作为方法论出处"
+      },
+      "antpedia": {
+        "url": "https://m.antpedia.com/news/2315979.html",
+        "verified": "可访问",
+        "note": "《土壤养分分级标准》页，说明分级口径共六级，表格以图片给出"
+      }
+    }
+  },
+  "soil": {
+    "label_zh": "土培（稻田土）",
+    "units": {
+      "organic_matter": "g/kg",
+      "total_n": "g/kg",
+      "available_p": "mg/kg（Olsen-P，碳酸氢钠浸提）",
+      "available_k": "mg/kg（醋酸铵浸提）",
+      "cec": "cmol(+)/kg",
+      "ec": "dS/m（1:5 水土比）",
+      "micronutrients": "mg/kg（DTPA 浸提；硼为热水溶态）"
+    },
+    "parameters": {
+      "ph": {
+        "label_zh": "pH",
+        "optimal": [
+          5.5,
+          6.5
+        ],
+        "acceptable": [
+          5.0,
+          7.5
+        ],
+        "critical_low": 4.5,
+        "critical_high": 8.5
+      },
+      "organic_matter": {
+        "label_zh": "有机质",
+        "optimal": [
+          20,
+          40
+        ],
+        "critical_low": 10,
+        "grades": {
+          "1": ">40",
+          "2": "30-40",
+          "3": "20-30",
+          "4": "10-20",
+          "5": "6-10",
+          "6": "<6"
+        }
+      },
+      "total_n": {
+        "label_zh": "全氮",
+        "optimal": [
+          1.0,
+          2.0
+        ],
+        "critical_low": 0.75,
+        "grades": {
+          "1": ">2.0",
+          "2": "1.5-2.0",
+          "3": "1.0-1.5",
+          "4": "0.75-1.0",
+          "5": "0.5-0.75",
+          "6": "<0.5"
+        }
+      },
+      "available_p": {
+        "label_zh": "有效磷",
+        "optimal": [
+          10,
+          20
+        ],
+        "critical_low": 5,
+        "grades": {
+          "1": ">40",
+          "2": "20-40",
+          "3": "10-20",
+          "4": "5-10",
+          "5": "3-5",
+          "6": "<3"
+        }
+      },
+      "available_k": {
+        "label_zh": "速效钾",
+        "optimal": [
+          100,
+          150
+        ],
+        "critical_low": 50,
+        "grades": {
+          "1": ">200",
+          "2": "150-200",
+          "3": "100-150",
+          "4": "50-100",
+          "5": "30-50",
+          "6": "<30"
+        }
+      },
+      "cec": {
+        "label_zh": "阳离子交换量",
+        "optimal": [
+          10,
+          25
+        ],
+        "critical_low": 10
+      },
+      "ec": {
+        "label_zh": "电导率",
+        "optimal": [
+          0.2,
+          1.0
+        ],
+        "warning": 2.0,
+        "critical": 4.0
+      },
+      "dtpa_fe": {
+        "label_zh": "有效铁",
+        "optimal": [
+          10,
+          100
+        ],
+        "critical_low": 4.5
+      },
+      "dtpa_mn": {
+        "label_zh": "有效锰",
+        "optimal": [
+          5,
+          50
+        ],
+        "critical_low": 1.0
+      },
+      "dtpa_zn": {
+        "label_zh": "有效锌",
+        "optimal": [
+          1.0,
+          5.0
+        ],
+        "critical_low": 0.5
+      },
+      "dtpa_cu": {
+        "label_zh": "有效铜",
+        "optimal": [
+          0.5,
+          3.0
+        ],
+        "critical_low": 0.2
+      },
+      "hotwater_b": {
+        "label_zh": "热水溶硼",
+        "optimal": [
+          0.5,
+          2.0
+        ],
+        "critical_low": 0.5
+      }
+    },
+    "stages": {
+      "seedling": "苗期：氮磷敏感，pH 不宜过低",
+      "tillering": "分蘖期：氮素需求高峰，缺氮先少蘖",
+      "panicle_initiation": "孕穗期：钾需求上升，缺钾空秕增多",
+      "heading": "抽穗期：维持氮钾供应，防早衰",
+      "maturity": "成熟期：控氮防贪青"
+    }
+  },
+  "hydroponic": {
+    "label_zh": "水培（营养液）",
+    "recipe": "Yoshida et al. 1976 (IRRI)",
+    "ph": {
+      "optimal": [
+        5.0,
+        5.5
+      ],
+      "acceptable": [
+        4.5,
+        6.0
+      ]
+    },
+    "ec": {
+      "optimal": [
+        0.9,
+        1.2
+      ],
+      "warning": 2.0
+    },
+    "macro_mM": {
+      "NH4NO3": 1.43,
+      "NaH2PO4·2H2O": 0.32,
+      "K2SO4": 0.51,
+      "CaCl2·2H2O": 1.0,
+      "MgSO4·7H2O": 1.65
+    },
+    "micro_uM": {
+      "MnCl2·4H2O": 9.1,
+      "(NH4)6Mo7O24·4H2O": 0.52,
+      "H3BO3": 18.5,
+      "ZnSO4·7H2O": 0.15,
+      "CuSO4·5H2O": 0.16,
+      "Fe-EDTA": 36
+    },
+    "element_mg_per_L": {
+      "N": [
+        40,
+        40
+      ],
+      "P": [
+        10,
+        10
+      ],
+      "K": [
+        40,
+        40
+      ],
+      "Ca": [
+        40,
+        40
+      ],
+      "Mg": [
+        40,
+        40
+      ],
+      "S": [
+        40,
+        40
+      ],
+      "Fe": [
+        2.0,
+        2.0
+      ],
+      "Mn": [
+        0.5,
+        0.5
+      ],
+      "B": [
+        0.2,
+        0.2
+      ],
+      "Zn": [
+        0.01,
+        0.01
+      ],
+      "Cu": [
+        0.01,
+        0.01
+      ],
+      "Mo": [
+        0.05,
+        0.05
+      ]
+    },
+    "alerts": {
+      "ph_high": "pH>6.0 时铁、磷易沉淀，先出现新叶脉间黄化",
+      "nh4_high": "铵态氮占比过高抑制根系，EC 骤升应换液",
+      "fe_low": "Fe<1.0 mg/L 判缺铁"
+    }
+  }
+}

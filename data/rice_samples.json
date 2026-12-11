@@ -1,0 +1,201 @@
+{
+  "meta": {
+    "purpose": "农业监护 Agent 的测试集：输入一次土壤/营养液检测读数，期望给出分级、问题定位与处置建议",
+    "baseline": "data/rice_baseline.json",
+    "count": 14,
+    "status_enum": ["ok", "warning", "critical"],
+    "fields": {
+      "readings": "检测读数，缺项表示未采集（Agent 不应瞎猜）",
+      "expected.issues[].type": "deficiency / excess / acidification / salinity / drift / multiple",
+      "expected.issues[].severity": "mild / moderate / severe"
+    }
+  },
+  "cases": [
+    {
+      "id": "soil-01",
+      "system": "soil",
+      "stage": "tillering",
+      "readings": {"ph": 6.1, "organic_matter": 26.5, "total_n": 1.35, "available_p": 14.2, "available_k": 118, "cec": 15.2, "ec": 0.55, "dtpa_zn": 1.8},
+      "expected": {
+        "status": "ok",
+        "issues": [],
+        "grades": {"organic_matter": 3, "total_n": 3, "available_p": 3, "available_k": 3},
+        "note": "四项都在三级（中等）及以上，pH 落在 5.5-6.5，按常规分蘖肥管理即可"
+      }
+    },
+    {
+      "id": "soil-02",
+      "system": "soil",
+      "stage": "tillering",
+      "readings": {"ph": 6.0, "organic_matter": 12.4, "total_n": 0.62, "available_p": 11.5, "available_k": 96, "cec": 12.8, "ec": 0.5},
+      "expected": {
+        "status": "warning",
+        "issues": [{"parameter": "total_n", "type": "deficiency", "severity": "moderate", "grade": 5}],
+        "grades": {"organic_matter": 4, "total_n": 5, "available_p": 3, "available_k": 4},
+        "note": "全氮五级、有机质四级，分蘖期缺氮先表现为分蘖少、叶色淡；建议追施氮肥并配施有机肥"
+      }
+    },
+    {
+      "id": "soil-03",
+      "system": "soil",
+      "stage": "seedling",
+      "readings": {"ph": 5.3, "organic_matter": 21.0, "total_n": 1.15, "available_p": 2.4, "available_k": 105, "cec": 14.0, "ec": 0.45},
+      "expected": {
+        "status": "critical",
+        "issues": [{"parameter": "available_p", "type": "deficiency", "severity": "severe", "grade": 6}],
+        "grades": {"organic_matter": 3, "total_n": 3, "available_p": 6, "available_k": 3},
+        "note": "有效磷六级（<3 mg/kg），苗期根系发育受阻；需补磷，酸性土可配施钙镁磷肥"
+      }
+    },
+    {
+      "id": "soil-04",
+      "system": "soil",
+      "stage": "panicle_initiation",
+      "readings": {"ph": 6.3, "organic_matter": 24.8, "total_n": 1.42, "available_p": 16.0, "available_k": 38, "cec": 16.5, "ec": 0.6},
+      "expected": {
+        "status": "critical",
+        "issues": [{"parameter": "available_k", "type": "deficiency", "severity": "severe", "grade": 5}],
+        "grades": {"organic_matter": 3, "total_n": 3, "available_p": 3, "available_k": 5},
+        "note": "孕穗期速效钾仅 38 mg/kg（五级），空秕率风险高；立即补钾"
+      }
+    },
+    {
+      "id": "soil-05",
+      "system": "soil",
+      "stage": "tillering",
+      "readings": {"ph": 4.6, "organic_matter": 22.0, "total_n": 1.2, "available_p": 9.5, "available_k": 110, "cec": 11.0, "ec": 0.5},
+      "expected": {
+        "status": "warning",
+        "issues": [{"parameter": "ph", "type": "acidification", "severity": "moderate"}],
+        "grades": {"organic_matter": 3, "total_n": 3, "available_p": 4, "available_k": 3},
+        "note": "pH 4.6 低于水稻可接受下限 5.0，接近 4.5 临界；铝毒与磷固定风险，建议施石灰调酸"
+      }
+    },
+    {
+      "id": "soil-06",
+      "system": "soil",
+      "stage": "heading",
+      "readings": {"ph": 7.9, "organic_matter": 20.5, "total_n": 1.1, "available_p": 12.0, "available_k": 130, "cec": 18.0, "ec": 2.6},
+      "expected": {
+        "status": "warning",
+        "issues": [
+          {"parameter": "ec", "type": "salinity", "severity": "moderate"},
+          {"parameter": "ph", "type": "excess", "severity": "mild"}
+        ],
+        "grades": {"organic_matter": 3, "total_n": 3, "available_p": 3, "available_k": 3},
+        "note": "EC 2.6 已过 2.0 警戒线（临界 4.0），抽穗期盐胁迫会加重空秕；pH 7.9 偏碱，注意铁锌有效性下降"
+      }
+    },
+    {
+      "id": "soil-07",
+      "system": "soil",
+      "stage": "seedling",
+      "readings": {"ph": 7.4, "organic_matter": 19.5, "total_n": 1.05, "available_p": 8.0, "available_k": 102, "dtpa_zn": 0.28, "ec": 0.5},
+      "expected": {
+        "status": "warning",
+        "issues": [
+          {"parameter": "dtpa_zn", "type": "deficiency", "severity": "moderate"},
+          {"parameter": "available_p", "type": "deficiency", "severity": "mild", "grade": 4}
+        ],
+        "grades": {"organic_matter": 4, "total_n": 3, "available_p": 4, "available_k": 3},
+        "note": "有效锌 0.28 mg/kg 低于 0.5 临界，加之 pH 7.4 偏高，秧苗易僵苗；可叶面补锌"
+      }
+    },
+    {
+      "id": "soil-08",
+      "system": "soil",
+      "stage": "maturity",
+      "readings": {"ph": 6.4, "organic_matter": 42.0, "total_n": 2.2, "available_p": 45.0, "available_k": 210, "cec": 22.0, "ec": 0.7},
+      "expected": {
+        "status": "ok",
+        "issues": [],
+        "grades": {"organic_matter": 1, "total_n": 1, "available_p": 1, "available_k": 1},
+        "note": "四项全为一级，肥力充足；成熟期应控氮防贪青晚熟，不宜再追氮"
+      }
+    },
+    {
+      "id": "soil-09",
+      "system": "soil",
+      "stage": "tillering",
+      "readings": {"ph": 6.8, "organic_matter": 23.0, "total_n": 1.25, "available_p": 13.0, "available_k": 112, "hotwater_b": 0.28, "ec": 0.5},
+      "expected": {
+        "status": "warning",
+        "issues": [{"parameter": "hotwater_b", "type": "deficiency", "severity": "moderate"}],
+        "grades": {"organic_matter": 3, "total_n": 3, "available_p": 3, "available_k": 3},
+        "note": "热水溶硼 0.28 mg/kg 低于 0.5 临界，分蘖期缺硼影响花粉发育；可基施硼砂或叶面补硼"
+      }
+    },
+    {
+      "id": "soil-10",
+      "system": "soil",
+      "stage": "tillering",
+      "readings": {"ph": 5.1, "organic_matter": 8.5, "total_n": 0.55, "available_p": 4.2, "available_k": 42, "cec": 7.5, "ec": 0.4},
+      "expected": {
+        "status": "critical",
+        "issues": [
+          {"parameter": "organic_matter", "type": "deficiency", "severity": "severe", "grade": 5},
+          {"parameter": "total_n", "type": "deficiency", "severity": "severe", "grade": 5},
+          {"parameter": "available_p", "type": "deficiency", "severity": "moderate", "grade": 5},
+          {"parameter": "available_k", "type": "deficiency", "severity": "moderate", "grade": 5},
+          {"parameter": "cec", "type": "deficiency", "severity": "moderate"}
+        ],
+        "grades": {"organic_matter": 5, "total_n": 5, "available_p": 5, "available_k": 5},
+        "note": "全项五级、CEC 仅 7.5，属保肥能力差的瘦田；单靠化肥易流失，需有机肥改良配合测土配方"
+      }
+    },
+    {
+      "id": "hydro-01",
+      "system": "hydroponic",
+      "stage": "seedling",
+      "readings": {"ph": 5.4, "ec": 1.05, "N": 40, "P": 10, "K": 40, "Ca": 40, "Mg": 40, "Fe": 2.0, "Mn": 0.5},
+      "expected": {
+        "status": "ok",
+        "issues": [],
+        "note": "pH 5.4、EC 1.05、各元素在 Yoshida 全量配方附近，属正常营养液"
+      }
+    },
+    {
+      "id": "hydro-02",
+      "system": "hydroponic",
+      "stage": "seedling",
+      "readings": {"ph": 6.4, "ec": 1.0, "N": 40, "P": 8, "K": 40, "Fe": 0.4},
+      "expected": {
+        "status": "critical",
+        "issues": [
+          {"parameter": "Fe", "type": "deficiency", "severity": "severe"},
+          {"parameter": "ph", "type": "drift", "severity": "moderate"}
+        ],
+        "note": "Fe 0.4 mg/L 远低于 2.0，且 pH 6.4 使铁更易沉淀；新叶脉间黄化，应补 Fe-EDTA 并把 pH 调回 5.0-5.5"
+      }
+    },
+    {
+      "id": "hydro-03",
+      "system": "hydroponic",
+      "stage": "tillering",
+      "readings": {"ph": 7.1, "ec": 1.1, "N": 40, "P": 3, "K": 40, "Fe": 0.8},
+      "expected": {
+        "status": "warning",
+        "issues": [
+          {"parameter": "ph", "type": "drift", "severity": "severe"},
+          {"parameter": "P", "type": "deficiency", "severity": "moderate"},
+          {"parameter": "Fe", "type": "deficiency", "severity": "moderate"}
+        ],
+        "note": "pH 7.1 明显偏高，磷与铁同时被固定（P 3、Fe 0.8）；先调酸再补磷铁，否则补了也吸不上"
+      }
+    },
+    {
+      "id": "hydro-04",
+      "system": "hydroponic",
+      "stage": "tillering",
+      "readings": {"ph": 5.3, "ec": 2.4, "N": 78, "P": 10, "K": 60, "Fe": 2.0},
+      "expected": {
+        "status": "warning",
+        "issues": [
+          {"parameter": "ec", "type": "salinity", "severity": "moderate"},
+          {"parameter": "N", "type": "excess", "severity": "moderate"}
+        ],
+        "note": "EC 2.4 约为配方值两倍、N 78 mg/L 偏高；铵态氮过量伤根，应换液或稀释"
+      }
+    }
+  ]
+}

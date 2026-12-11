@@ -1,0 +1,747 @@
+{
+  "meta": {
+    "version": 1,
+    "crop_count": 6,
+    "purpose": "标准作物选择：给出每种作物的土培阈值与水培配方，供 crop_select / db_build 使用",
+    "level": "mixed：rice 为已核对基线，其余为 reference 区间",
+    "sources": [
+      "全国第二次土壤普查养分分级标准（有机质/全氮/有效磷/速效钾六级制）",
+      "Yoshida S., Forno D.A., Cock J.H., Gomez K.A. 1976. Laboratory Manual for Physiological Studies of Rice. IRRI.",
+      "Hoagland D.R., Arnon D.I. 1938. The Water-Culture Method for Growing Plants without Soil.（营养液基准配方）",
+      "FAO 作物生态适宜性资料（pH 区间，区间取整）"
+    ],
+    "updated": "2026-12-11"
+  },
+  "crops": [
+    {
+      "id": "rice",
+      "name_zh": "水稻",
+      "name_en": "rice",
+      "family": "禾本科",
+      "systems": [
+        "soil",
+        "hydroponic"
+      ],
+      "source": "全国第二次土壤普查六级制 + Yoshida 1976 (IRRI)",
+      "level": "verified",
+      "note": "淹水栽培为主；有效磷用 Olsen-P，速效钾用醋酸铵浸提",
+      "soil": {
+        "ph": {
+          "optimal": [
+            5.5,
+            6.5
+          ],
+          "acceptable": [
+            5.0,
+            7.5
+          ],
+          "critical_low": 4.5,
+          "critical_high": 8.5
+        },
+        "organic_matter": {
+          "optimal": [
+            20,
+            40
+          ],
+          "critical_low": 10
+        },
+        "total_n": {
+          "optimal": [
+            1.0,
+            2.0
+          ],
+          "critical_low": 0.75
+        },
+        "available_p": {
+          "optimal": [
+            10,
+            20
+          ],
+          "critical_low": 5
+        },
+        "available_k": {
+          "optimal": [
+            100,
+            150
+          ],
+          "critical_low": 50
+        },
+        "cec": {
+          "optimal": [
+            10,
+            25
+          ],
+          "critical_low": 10
+        },
+        "ec": {
+          "optimal": [
+            0.2,
+            1.0
+          ],
+          "warning": 2.0,
+          "critical": 4.0
+        }
+      },
+      "hydroponic": {
+        "recipe": "Yoshida et al. 1976 (IRRI)",
+        "ph": {
+          "optimal": [
+            5.0,
+            5.5
+          ],
+          "acceptable": [
+            4.5,
+            6.0
+          ]
+        },
+        "ec": {
+          "optimal": [
+            0.9,
+            1.2
+          ],
+          "warning": 2.0
+        },
+        "element_mg_per_L": {
+          "N": [
+            40,
+            40
+          ],
+          "P": [
+            10,
+            10
+          ],
+          "K": [
+            40,
+            40
+          ],
+          "Ca": [
+            40,
+            40
+          ],
+          "Mg": [
+            40,
+            40
+          ],
+          "S": [
+            40,
+            40
+          ],
+          "Fe": [
+            2.0,
+            2.0
+          ],
+          "Mn": [
+            0.5,
+            0.5
+          ],
+          "B": [
+            0.2,
+            0.2
+          ],
+          "Zn": [
+            0.01,
+            0.01
+          ],
+          "Cu": [
+            0.01,
+            0.01
+          ],
+          "Mo": [
+            0.05,
+            0.05
+          ]
+        }
+      }
+    },
+    {
+      "id": "wheat",
+      "name_zh": "小麦",
+      "name_en": "wheat",
+      "family": "禾本科",
+      "systems": [
+        "soil",
+        "hydroponic"
+      ],
+      "source": "通用农化适宜范围（区间取整，用于选作物与展示，不作判定依据）",
+      "level": "reference",
+      "note": "旱作；返青至拔节期对氮敏感",
+      "soil": {
+        "ph": {
+          "optimal": [
+            6.0,
+            7.5
+          ],
+          "acceptable": [
+            5.5,
+            8.0
+          ],
+          "critical_low": 5.5,
+          "critical_high": 8.0
+        },
+        "organic_matter": {
+          "optimal": [
+            15,
+            30
+          ],
+          "critical_low": 10
+        },
+        "total_n": {
+          "optimal": [
+            1.0,
+            1.5
+          ],
+          "critical_low": 0.75
+        },
+        "available_p": {
+          "optimal": [
+            10,
+            25
+          ],
+          "critical_low": 5
+        },
+        "available_k": {
+          "optimal": [
+            100,
+            150
+          ],
+          "critical_low": 50
+        },
+        "ec": {
+          "optimal": [
+            0.2,
+            1.2
+          ],
+          "warning": 2.5
+        }
+      },
+      "hydroponic": {
+        "recipe": "Hoagland & Arnon 1938（修正）",
+        "ph": {
+          "optimal": [
+            5.8,
+            6.5
+          ],
+          "acceptable": [
+            5.5,
+            7.0
+          ]
+        },
+        "ec": {
+          "optimal": [
+            1.2,
+            1.8
+          ],
+          "warning": 2.5
+        },
+        "element_mg_per_L": {
+          "N": [
+            150,
+            150
+          ],
+          "P": [
+            40,
+            40
+          ],
+          "K": [
+            200,
+            200
+          ],
+          "Ca": [
+            150,
+            150
+          ],
+          "Mg": [
+            50,
+            50
+          ],
+          "S": [
+            60,
+            60
+          ],
+          "Fe": [
+            3.0,
+            3.0
+          ],
+          "Mn": [
+            0.5,
+            0.5
+          ],
+          "B": [
+            0.3,
+            0.3
+          ],
+          "Zn": [
+            0.05,
+            0.05
+          ],
+          "Cu": [
+            0.05,
+            0.05
+          ],
+          "Mo": [
+            0.05,
+            0.05
+          ]
+        }
+      }
+    },
+    {
+      "id": "maize",
+      "name_zh": "玉米",
+      "name_en": "maize",
+      "family": "禾本科",
+      "systems": [
+        "soil",
+        "hydroponic"
+      ],
+      "source": "通用农化适宜范围（区间取整，用于选作物与展示，不作判定依据）",
+      "level": "reference",
+      "note": "需氮量大；大喇叭口期缺锌易出现白苗",
+      "soil": {
+        "ph": {
+          "optimal": [
+            5.8,
+            7.0
+          ],
+          "acceptable": [
+            5.0,
+            8.0
+          ],
+          "critical_low": 5.0,
+          "critical_high": 8.0
+        },
+        "organic_matter": {
+          "optimal": [
+            15,
+            30
+          ],
+          "critical_low": 10
+        },
+        "total_n": {
+          "optimal": [
+            1.0,
+            1.5
+          ],
+          "critical_low": 0.75
+        },
+        "available_p": {
+          "optimal": [
+            10,
+            25
+          ],
+          "critical_low": 5
+        },
+        "available_k": {
+          "optimal": [
+            100,
+            180
+          ],
+          "critical_low": 50
+        },
+        "ec": {
+          "optimal": [
+            0.2,
+            1.2
+          ],
+          "warning": 2.5
+        }
+      },
+      "hydroponic": {
+        "recipe": "Hoagland & Arnon 1938（修正）",
+        "ph": {
+          "optimal": [
+            5.8,
+            6.2
+          ],
+          "acceptable": [
+            5.5,
+            6.8
+          ]
+        },
+        "ec": {
+          "optimal": [
+            1.5,
+            2.0
+          ],
+          "warning": 2.8
+        },
+        "element_mg_per_L": {
+          "N": [
+            160,
+            160
+          ],
+          "P": [
+            50,
+            50
+          ],
+          "K": [
+            200,
+            200
+          ],
+          "Ca": [
+            150,
+            150
+          ],
+          "Mg": [
+            50,
+            50
+          ],
+          "S": [
+            60,
+            60
+          ],
+          "Fe": [
+            3.0,
+            3.0
+          ],
+          "Mn": [
+            0.5,
+            0.5
+          ],
+          "B": [
+            0.3,
+            0.3
+          ],
+          "Zn": [
+            0.05,
+            0.05
+          ],
+          "Cu": [
+            0.05,
+            0.05
+          ],
+          "Mo": [
+            0.05,
+            0.05
+          ]
+        }
+      }
+    },
+    {
+      "id": "soybean",
+      "name_zh": "大豆",
+      "name_en": "soybean",
+      "family": "豆科",
+      "systems": [
+        "soil",
+        "hydroponic"
+      ],
+      "source": "通用农化适宜范围（区间取整，用于选作物与展示，不作判定依据）",
+      "level": "reference",
+      "note": "根瘤共生固氮，水培起始氮要低；pH 低于 5.5 抑制根瘤",
+      "soil": {
+        "ph": {
+          "optimal": [
+            6.0,
+            7.0
+          ],
+          "acceptable": [
+            5.5,
+            7.5
+          ],
+          "critical_low": 5.5,
+          "critical_high": 7.5
+        },
+        "organic_matter": {
+          "optimal": [
+            20,
+            35
+          ],
+          "critical_low": 12
+        },
+        "total_n": {
+          "optimal": [
+            1.2,
+            2.0
+          ],
+          "critical_low": 0.9
+        },
+        "available_p": {
+          "optimal": [
+            15,
+            30
+          ],
+          "critical_low": 8
+        },
+        "available_k": {
+          "optimal": [
+            120,
+            200
+          ],
+          "critical_low": 60
+        },
+        "ec": {
+          "optimal": [
+            0.2,
+            1.0
+          ],
+          "warning": 2.0
+        }
+      },
+      "hydroponic": {
+        "recipe": "Hoagland & Arnon 1938（低氮修正，配合根瘤固氮）",
+        "ph": {
+          "optimal": [
+            5.8,
+            6.2
+          ],
+          "acceptable": [
+            5.5,
+            6.8
+          ]
+        },
+        "ec": {
+          "optimal": [
+            1.2,
+            1.8
+          ],
+          "warning": 2.5
+        },
+        "element_mg_per_L": {
+          "N": [
+            100,
+            100
+          ],
+          "P": [
+            40,
+            40
+          ],
+          "K": [
+            180,
+            180
+          ],
+          "Ca": [
+            150,
+            150
+          ],
+          "Mg": [
+            50,
+            50
+          ],
+          "S": [
+            60,
+            60
+          ],
+          "Fe": [
+            3.0,
+            3.0
+          ],
+          "Mn": [
+            0.5,
+            0.5
+          ],
+          "B": [
+            0.3,
+            0.3
+          ],
+          "Zn": [
+            0.05,
+            0.05
+          ],
+          "Cu": [
+            0.05,
+            0.05
+          ],
+          "Mo": [
+            0.05,
+            0.05
+          ]
+        }
+      }
+    },
+    {
+      "id": "potato",
+      "name_zh": "马铃薯",
+      "name_en": "potato",
+      "family": "茄科",
+      "systems": [
+        "soil"
+      ],
+      "source": "通用农化适宜范围（区间取整，用于选作物与展示，不作判定依据）",
+      "level": "reference",
+      "note": "喜酸怕碱，pH 高于 7.0 易发疮痂病；忌氯",
+      "soil": {
+        "ph": {
+          "optimal": [
+            5.0,
+            6.0
+          ],
+          "acceptable": [
+            4.5,
+            6.8
+          ],
+          "critical_low": 4.5,
+          "critical_high": 6.8
+        },
+        "organic_matter": {
+          "optimal": [
+            15,
+            25
+          ],
+          "critical_low": 10
+        },
+        "total_n": {
+          "optimal": [
+            1.0,
+            1.5
+          ],
+          "critical_low": 0.75
+        },
+        "available_p": {
+          "optimal": [
+            12,
+            25
+          ],
+          "critical_low": 6
+        },
+        "available_k": {
+          "optimal": [
+            120,
+            200
+          ],
+          "critical_low": 80
+        },
+        "ec": {
+          "optimal": [
+            0.2,
+            1.0
+          ],
+          "warning": 2.0
+        }
+      },
+      "hydroponic": null
+    },
+    {
+      "id": "rapeseed",
+      "name_zh": "油菜",
+      "name_en": "rapeseed",
+      "family": "十字花科",
+      "systems": [
+        "soil",
+        "hydroponic"
+      ],
+      "source": "通用农化适宜范围（区间取整，用于选作物与展示，不作判定依据）",
+      "level": "reference",
+      "note": "需硼量高，缺硼出现花而不实；苗期对缺磷敏感",
+      "soil": {
+        "ph": {
+          "optimal": [
+            6.0,
+            7.0
+          ],
+          "acceptable": [
+            5.0,
+            7.8
+          ],
+          "critical_low": 5.0,
+          "critical_high": 7.8
+        },
+        "organic_matter": {
+          "optimal": [
+            18,
+            30
+          ],
+          "critical_low": 12
+        },
+        "total_n": {
+          "optimal": [
+            1.2,
+            2.0
+          ],
+          "critical_low": 0.9
+        },
+        "available_p": {
+          "optimal": [
+            12,
+            25
+          ],
+          "critical_low": 6
+        },
+        "available_k": {
+          "optimal": [
+            100,
+            180
+          ],
+          "critical_low": 50
+        },
+        "ec": {
+          "optimal": [
+            0.2,
+            1.2
+          ],
+          "warning": 2.2
+        }
+      },
+      "hydroponic": {
+        "recipe": "Hoagland & Arnon 1938（修正，硼加倍）",
+        "ph": {
+          "optimal": [
+            5.8,
+            6.5
+          ],
+          "acceptable": [
+            5.5,
+            7.0
+          ]
+        },
+        "ec": {
+          "optimal": [
+            1.2,
+            1.8
+          ],
+          "warning": 2.5
+        },
+        "element_mg_per_L": {
+          "N": [
+            150,
+            150
+          ],
+          "P": [
+            40,
+            40
+          ],
+          "K": [
+            200,
+            200
+          ],
+          "Ca": [
+            150,
+            150
+          ],
+          "Mg": [
+            50,
+            50
+          ],
+          "S": [
+            60,
+            60
+          ],
+          "Fe": [
+            3.0,
+            3.0
+          ],
+          "Mn": [
+            0.5,
+            0.5
+          ],
+          "B": [
+            0.6,
+            0.6
+          ],
+          "Zn": [
+            0.05,
+            0.05
+          ],
+          "Cu": [
+            0.05,
+            0.05
+          ],
+          "Mo": [
+            0.05,
+            0.05
+          ]
+        }
+      }
+    }
+  ]
+}

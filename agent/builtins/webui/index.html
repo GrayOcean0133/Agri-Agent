@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AGENT // TUI</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="crt">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot" id="status-dot"></span>
+        <span class="brand-name">AGENT</span>
+        <span class="dim">// plugin kernel</span>
+      </div>
+      <div class="toolbar">
+        <span class="status" id="status">● ONLINE</span>
+        <span class="page-links" id="page-links"></span>
+        <button type="button" data-action="trace">[ TRACE ]</button>
+        <button type="button" data-action="tools">[ TOOLS ]</button>
+        <button type="button" data-action="clear">[ CLEAR ]</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="terminal" aria-label="Agent 对话终端">
+        <div class="terminal-head">
+          <span>tty0 · agent@kernel</span>
+          <span class="dim" id="step-readout">STEP 0/6</span>
+        </div>
+
+        <div class="stream" id="stream">
+          <div class="boot" id="boot">
+            <div><span class="ok">[ok]</span> plugin registry loaded</div>
+            <div><span class="ok">[ok]</span> provider ready</div>
+            <div><span class="ok">[ok]</span> protocol: text/tool</div>
+            <div class="dim">workspace: <span id="workspace">…</span></div>
+            <div class="dim">输入任务，Enter 发送。</div>
+          </div>
+        </div>
+
+        <form class="composer" id="composer" autocomplete="off">
+          <span class="prompt">❯</span>
+          <input id="input" type="text" placeholder="输入任务，例如：列出当前目录的文件" autofocus>
+          <label class="steps" title="最大步数">
+            <span class="dim">steps</span>
+            <select id="max-steps">
+              <option value="4">4</option>
+              <option value="6" selected>6</option>
+              <option value="8">8</option>
+              <option value="12">12</option>
+            </select>
+          </label>
+          <button type="submit" id="send">RUN ⏎</button>
+        </form>
+
+        <div class="hintline">
+          <span>Enter 发送 · Esc 关闭侧栏</span>
+          <span id="clock">--:--:--</span>
+        </div>
+      </section>
+
+      <aside class="panel" id="panel" hidden>
+        <div class="panel-head">
+          <span id="panel-title">TRACE</span>
+          <button type="button" data-action="close-panel">[ × ]</button>
+        </div>
+        <pre id="panel-body"></pre>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

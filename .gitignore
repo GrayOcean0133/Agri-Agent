@@ -1,0 +1,25 @@
+# 密钥与本地环境
+.env
+.env.local
+.env.*.local
+
+# 运行时产物
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.log
+
+# Agent 运行时状态（记忆、注入规则、配对登记、轮训报告）
+.agent/
+
+# 由 db_build 生成的数据库
+data/agent.db
+
+# 探针模拟器落盘的报文与配对凭证
+data/generated/probe_frames.jsonl
+data/probes/credentials.json
+
+# 工具缓存
+.pytest_cache/
+.ruff_cache/
