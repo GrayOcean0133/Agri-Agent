@@ -45,7 +45,7 @@ _STATIC = {
 }
 _MAX_BODY = 2_000_000
 
-# 所有页面统一盖一层水印（AGENT_WATERMARK=off 可关）：版权 + 许可证，随 HTML 一起下发
+# 本分支为去水印 GUI 版：水印默认关闭，设置 AGENT_WATERMARK=on 可重新打开
 _WM_LINES = ("AGRI-AGENT", "AGPL-3.0 · © 2026 GrayOcean0133")
 _WM_CACHE: Optional[bytes] = None
 
@@ -76,7 +76,10 @@ def _watermark_overlay() -> bytes:
 
 def _stamped(body: bytes, content_type: str) -> bytes:
     """HTML 才盖水印，其他静态资源原样返回。"""
-    if not content_type.startswith("text/html") or os.environ.get("AGENT_WATERMARK", "").lower() == "off":
+    if (
+        not content_type.startswith("text/html")
+        or os.environ.get("AGENT_WATERMARK", "").lower() not in {"on", "1", "true", "yes"}
+    ):
         return body
     try:
         html = body.decode("utf-8")
