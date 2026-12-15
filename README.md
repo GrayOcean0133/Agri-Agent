@@ -1,5 +1,11 @@
 # Agri-Agent
 
+> **分支说明**
+> - `main`（本分支）：带全站水印版，默认注入 AGPL 水印
+> - [`no-watermark`](https://github.com/GrayOcean0133/Agri-Agent/tree/no-watermark)：**去水印 GUI 版**，页面默认不注入水印
+>
+> 两条分支功能代码相同，仅水印默认行为不同；AGPL-3.0 许可证与版权声明对两个版本均有效。
+
 插件化农业监护 Agent：探针组网 → 上线配对 → 心跳报警 → 定长日志 → 定时轮训 → 可视化 + LLM 对话。
 
 内核只有五步骨架（请求 → 解析 → 校验 → 回填 → 停止），其余全是插件；换模型、加工具、换界面都不用改内核。
@@ -156,5 +162,7 @@ tests/          95 个用例
 - **把本项目的修改版部署成网络服务（SaaS）也视为分发**，必须向使用者提供完整源码；
 - 不提供任何担保。
 
-界面所有页面上都斜向平铺着 `AGRI-AGENT · AGPL-3.0 · © 2026 GrayOcean0133` 水印（HTTP 层统一注入，
-设置 `AGENT_WATERMARK=off` 可关闭）。如需闭源商用或去掉水印，请另行取得书面授权。
+本分支所有页面默认斜向平铺 `AGRI-AGENT · AGPL-3.0 · © 2026 GrayOcean0133` 水印（HTTP 层统一注入，
+设置 `AGENT_WATERMARK=off` 可关闭）。如需默认无水印的 GUI，请使用
+[`no-watermark`](https://github.com/GrayOcean0133/Agri-Agent/tree/no-watermark) 分支；
+该分支默认不注入水印，设置 `AGENT_WATERMARK=on` 可重新开启。如需闭源商用，请另行取得书面授权。
